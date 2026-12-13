@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VetCare - Clínica Veterinária</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <h2>✚ VetCare</h2>
+    <span>Gestão Veterinária</span>
+</header>
+
+<nav>
+    <button onclick="mostrar('inicio')">Visão geral</button>
+    <button onclick="mostrar('animais')">Animais</button>
+    <button onclick="mostrar('servicos')">Serviços</button>
+</nav>
+
+<main>
+    <section id="inicio">
+        <h1>Visão geral</h1>
+        <p>Bem-vindo ao sistema de gestão veterinária.</p>
+
+        <div class="cards">
+            <article>
+                <h3>Animais cadastrados</h3>
+                <strong id="totalAnimais">0</strong>
+            </article>
+
+            <article>
+                <h3>Serviços registrados</h3>
+                <strong id="totalServicos">0</strong>
+            </article>
+        </div>
+    </section>
+
+    <section id="animais" class="oculto">
+        <h1>Cadastro de animais</h1>
+
+        <form id="formAnimal">
+            <input type="hidden" id="animalId">
+
+            <label>Nome</label>
+            <input id="nome" required>
+
+            <label>Espécie</label>
+            <select id="especie" required>
+                <option value="">Selecione</option>
+                <option>Cachorro</option>
+                <option>Gato</option>
+                <option>Ave</option>
+                <option>Coelho</option>
+                <option>Outro</option>
+            </select>
+
+            <label>Raça</label>
+            <input id="raca">
+
+            <label>Data de nascimento</label>
+            <input type="date" id="dataNascimento" required>
+
+            <label>Nome do tutor</label>
+            <input id="nomeTutor" required>
+
+            <label>Telefone do tutor</label>
+            <input id="telefoneTutor" required>
+
+            <button type="submit">Cadastrar animal</button>
+        </form>
+
+        <h2>Animais cadastrados</h2>
+        <div id="listaAnimais"></div>
+    </section>
+
+    <section id="servicos" class="oculto">
+        <h1>Registro de serviços</h1>
+
+        <form id="formServico">
+            <label>Animal</label>
+            <select id="animalServico" required></select>
+
+            <label>Tipo de serviço</label>
+            <select id="tipo" required>
+                <option value="">Selecione</option>
+                <option>Consulta</option>
+                <option>Exame</option>
+                <option>Vacinação</option>
+                <option>Cirurgia</option>
+                <option>Retorno</option>
+                <option>Outro</option>
+            </select>
+
+            <label>Descrição</label>
+            <textarea id="descricao" required></textarea>
+
+            <label>Data do serviço</label>
+            <input type="date" id="dataServico" required>
+
+            <label>Veterinário</label>
+            <input id="veterinario">
+
+            <label>Valor</label>
+            <input type="number" id="valor" min="0" step="0.01">
+
+            <button type="submit">Registrar serviço</button>
+        </form>
+
+        <h2>Histórico de serviços</h2>
+
+        <label>Selecione o animal</label>
+        <select id="filtroHistorico">
+            <option value="">Selecione</option>
+        </select>
+
+        <div id="historico"></div>
+    </section>
+</main>
+
+<script src="js/app.js"></script>
+</body>
+</html>
